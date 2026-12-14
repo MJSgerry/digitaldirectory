@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hampton Inn Digital Guest Directory</title>
+    <style>
+        :root {
+            --hampton-navy: #002D72;
+            --hampton-red: #BA0C2F;
+            --bg-light: #F4F6F9;
+            --text-dark: #222222;
+            --card-bg: #FFFFFF;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding-bottom: 40px;
+        }
+        header {
+            background-color: var(--hampton-navy);
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--hampton-red);
+        }
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .btn {
+            flex: 1;
+            background-color: var(--hampton-red);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn.secondary {
+            background-color: var(--hampton-navy);
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 16px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--hampton-navy);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .card-header::after {
+            content: '+';
+            font-size: 1.4rem;
+            color: var(--hampton-red);
+        }
+        .card.active .card-header::after {
+            content: '−';
+        }
+        .card-body {
+            display: none;
+            padding: 0 16px 16px 16px;
+            border-top: 1px solid #EEEEEE;
+            font-size: 0.95rem;
+        }
+        .card.active .card-body {
+            display: block;
+            padding-top: 12px;
+        }
+        ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .highlight {
+            background: #EEF2F8;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Hampton Inn</h1>
+    <p>Hampton Inn - Old Town/King St Metro, Alexandria, VA • Digital Guest Directory</p>
+</header>
+
+<div class="quick-actions">
+    <!-- Replace with your property's actual phone number -->
+    <a href="tel:+17032999900" class="btn">📞 Call Front Desk</a>
+    <!-- Replace with your Hilton Honors Wi-Fi instructions or direct link -->
+    <a href="#wifi" class="btn secondary" onclick="openSection('wifi-card')">📶 Wi-Fi Info</a>
+</div>
+
+<div class="container">
+
+    <div class="card" id="wifi-card">
+        <div class="card-header" onclick="toggleCard(this)">Wi-Fi & Tech Support</div>
+        <div class="card-body">
+            <p>Complimentary high-speed internet is available throughout the hotel.</p>
+            <div class="highlight">
+                Network: Hilton Honors<br>
+                Login: Enter your Last Name & Room Number
+            </div>
+            <p style="margin-top:8px;">Need help connecting? Dial <strong>0</strong> from your room phone for 24/7 tech support.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">Free Hot Breakfast</div>
+        <div class="card-body">
+            <p>Start your day right in our lobby dining area.</p>
+            <ul>
+                <li><strong>Monday – Friday:</strong> 6:00 AM – 9:30 AM</li>
+                <li><strong>Saturday – Sunday:</strong> 7:00 AM – 10:00 AM</li>
+                <li><strong>On the Run™ Breakfast Bags:</strong> Available Mon–Fri at the front desk for guests in a hurry.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">Hotel Amenities & Hours</div>
+        <div class="card-body">
+            <ul>
+                <li><strong>Fitness Center:</strong> Open 24 Hours (Key card required)</li>
+                <li><strong>Suite Shop (Lobby):</strong> Open 24 Hours for snacks, drinks, and travel essentials</li>
+                <li><strong>Business Center:</strong> Open 24 Hours off the main lobby</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">Checkout & Housekeeping</div>
+        <div class="card-body">
+            <ul>
+                <li><strong>Check-In:</strong> 3:00 PM | <strong>Check-Out:</strong> 11:00 AM</li>
+                <li><strong>Digital Check-Out:</strong> Use the Hilton Honors app or dial 0 from your room.</li>
+                <li><strong>Housekeeping:</strong> Full service is provided every fourth day, or upon request at the front desk.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">Local Dining & Attractions</div>
+        <div class="card-body">
+            <p>Our team's favorite spots within 5 minutes of the hotel:</p>
+            <ul>
+                <li><strong>[Local Restaurant 1]:</strong> Casual American dining (0.3 miles)</li>
+                <li><strong>[Local Restaurant 2]:</strong> Brick-oven pizza & pasta (0.5 miles)</li>
+                <li><strong>[Local Attraction]:</strong> Shopping & entertainment district (1.2 miles)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">Emergency & Safety</div>
+        <div class="card-body">
+            <ul>
+                <li><strong>Emergency Services:</strong> Dial 9-911 from your room phone</li>
+                <li><strong>Front Desk (24/7):</strong> Dial 0</li>
+                <li><strong>Evacuation:</strong> Please review the floor plan located on the back of your guest room door.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleCard(headerElement) {
+        const card = headerElement.parentElement;
+        card.classList.toggle('active');
+    }
+
+    function openSection(cardId) {
+        const card = document.getElementById(cardId);
+        if (!card.classList.contains('active')) {
+            card.classList.add('active');
+        }
+    }
+</script>
+
+</body>
+</html>
